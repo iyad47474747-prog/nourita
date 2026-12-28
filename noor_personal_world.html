@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عالم نور | The Hidden World of Noor</title>
+<style>
+:root{--gold:#d8bd83;--cream:#f5ead7;--muted:#b9aa91;--bg:#100f13;--panel:#1d1a20}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 50% 10%,#39303a 0,#17141a 42%,#0d0c10 100%);color:var(--cream);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
+header{text-align:center;padding:35px 18px 18px} .eyebrow{color:var(--gold);letter-spacing:3px;font:12px Georgia,serif}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(35px,8vw,65px);margin:12px 0 8px;color:#f4dfb6}
+.sub{color:#c5b9aa;font-size:14px;line-height:1.9}
+main{max-width:1050px;margin:auto;padding:12px 18px 55px}
+.hero{height:260px;border:1px solid #806a4b;border-radius:18px;overflow:hidden;position:relative;background:linear-gradient(0deg,#100f13 0%,transparent 70%),url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=85') center 48%/cover}
+.hero:after{content:"";position:absolute;inset:12px;border:1px solid #d8bd8370;border-radius:12px;pointer-events:none}
+.intro{text-align:center;max-width:650px;margin:22px auto 30px;line-height:2;color:#d3c6b4}
+.rooms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.door{min-height:205px;border:1px solid #65533d;border-radius:15px;overflow:hidden;position:relative;cursor:pointer;background:#211d23;transition:.25s}
+.door:hover{transform:translateY(-4px);border-color:var(--gold)}
+.door img{width:100%;height:145px;object-fit:cover;display:block;opacity:.82}
+.door .caption{padding:12px 15px;background:linear-gradient(90deg,#211d23,#302630)}
+.door h2{font-size:18px;font-weight:normal;margin:0 0 5px;color:#f1d7a4}
+.door p{margin:0;color:#bdb0a0;font-size:12px}
+.view{display:none;animation:fade .35s ease}.view.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.back{border:1px solid #8b7653;background:transparent;color:var(--cream);padding:10px 17px;border-radius:25px;cursor:pointer;margin:5px 0 18px}
+.roomhero{height:260px;border-radius:15px;overflow:hidden;position:relative;background-size:cover;background-position:center}
+.roomhero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151218d9,transparent 75%)}
+.roomtitle{position:absolute;z-index:1;bottom:18px;right:20px;font:normal 34px Georgia,serif;color:#f5dfb8}
+.content{background:#211d23;border:1px solid #574735;border-radius:14px;padding:22px;margin-top:15px;line-height:2;color:#e0d5c6}
+.content h3{color:var(--gold);font-weight:normal;margin:0 0 8px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}
+.gallery img{width:100%;height:115px;object-fit:cover;border-radius:9px;border:1px solid #6a5843}
+.note{font-size:13px;color:#c4b6a3}
+.letter{font-size:16px;line-height:2.25;white-space:pre-line}
+footer{text-align:center;color:#867a6c;font:12px Georgia,serif;margin-top:30px}
+@media(max-width:600px){.rooms{grid-template-columns:1fr}.hero{height:190px}.roomhero{height:210px}.gallery img{height:85px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">A LITTLE WORLD MADE FOR YOU</div>
+ <h1>عالم نور</h1>
+ <div class="sub">أربع أبواب صغيرة… وكل باب يحمل حكاية مختلفة</div>
+</header>
+<main>
+ <section id="hall" class="view active">
+  <div class="hero"></div>
+  <p class="intro">أهلًا بكِ في مكان صغير صُمّم ليجمع بعض الأشياء الجميلة التي تذكّرني بكِ. خذي وقتكِ، وافتحي الأبواب واحدًا تلو الآخر.</p>
+  <div class="rooms">
+   <article class="door" onclick="openRoom('noor')"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=900&q=80"><div class="caption"><h2>غرفة نور</h2><p>تفاصيل صغيرة تشبه عالمكِ</p></div></article>
+   <article class="door" onclick="openRoom('dream')"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=900&q=80"><div class="caption"><h2>غرفة الحلم</h2><p>خطوات نحو معطف طبيبة الأسنان</p></div></article>
+   <article class="door" onclick="openRoom('italy')"><img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80"><div class="caption"><h2>ركن إيطاليا</h2><p>نافذة صغيرة على مكان تحبينه</p></div></article>
+   <article class="door" onclick="openRoom('letter')"><img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=900&q=80"><div class="caption"><h2>الغرفة الأخيرة</h2><p>كلمات مني إليكِ</p></div></article>
+  </div>
+ </section>
+
+ <section id="noor" class="view">
+  <button class="back" onclick="goBack()">← العودة إلى القاعة</button>
+  <div class="roomhero" style="background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1400&q=85')"><div class="roomtitle">غرفة نور</div></div>
+  <div class="content"><h3>هذه المساحة لكِ وحدكِ</h3><p>ليست عن إنجاز أو لقب أو شيء يجب الوصول إليه. إنها مساحة تحتفي بالتفاصيل التي تجعل كل إنسان مختلفًا: ذوقه، الأشياء التي يحبها، طريقته في رؤية العالم، واللحظات البسيطة التي تصنع يومه.</p><p>أتمنى أن تجدي هنا تذكيرًا بأنكِ تستحقين أيامًا مليئة بالأشياء التي تحبينها، وبالهدوء والفرح والتفاصيل الجميلة.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=500&q=80"></div><p class="note">أشياء بسيطة، لأن الجمال أحيانًا يسكن في أبسط التفاصيل.</p></div>
+ </section>
+
+ <section id="dream" class="view">
+  <button class="back" onclick="goBack()">← العودة إلى القاعة</button>
+  <div class="roomhero" style="background-image:url('https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=1400&q=85')"><div class="roomtitle">غرفة الحلم</div></div>
+  <div class="content"><h3>One day, Dr. Noor</h3><p>هنا مكان حلمكِ بأن تصبحي طبيبة أسنان. طريق يبدأ بالتعلّم والصبر، ويمرّ بأيام سهلة وأخرى تحتاج إلى قوة، لكنه يستحق كل خطوة.</p><p>أتمنى أن يأتي اليوم الذي تنظرين فيه إلى رحلتكِ بفخر، وتجدين نفسكِ تحققين ما كنتِ تتمنينه.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1606265752439-1f18756aa5fc?auto=format&fit=crop&w=500&q=80"></div><p class="note">A future built with patience, knowledge, and a beautiful smile.</p></div>
+ </section>
+
+ <section id="italy" class="view">
+  <button class="back" onclick="goBack()">← العودة إلى القاعة</button>
+  <div class="roomhero" style="background-image:url('https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1400&q=85')"><div class="roomtitle">Un piccolo viaggio in Italia</div></div>
+  <div class="content"><h3>ركن صغير من إيطاليا</h3><p>شوارع قديمة، شرفات مليئة بالزهور، ألوان دافئة، ومقاهٍ صغيرة على زوايا الطرق. تخيّلي أنكِ تتجولين هنا بلا استعجال، وتكتشفين في كل شارع منظرًا جديدًا.</p><div class="gallery"><img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=500&q=80"><img src="https://images.unsplash.com/photo-1498307833015-e7b400441eb8?auto=format&fit=crop&w=500&q=80"></div><p class="note">Una piccola finestra su un posto speciale.</p></div>
+ </section>
+
+ <section id="letter" class="view">
+  <button class="back" onclick="goBack()">← العودة إلى القاعة</button>
+  <div class="roomhero" style="background-image:url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=1400&q=85')"><div class="roomtitle">A message for Noor</div></div>
+  <div class="content"><h3>إلى نور،</h3><div class="letter">أريدكِ أن تعرفي أنني أتمنى لكِ السعادة دائمًا، وأن أراكِ تحققين أحلامكِ واحدًا تلو الآخر.
+
+أريدكِ أن تعرفي أنني سأظل أتمنى لكِ الخير، وسأكون بجانبكِ متى احتجتِ إلى ذلك، حتى وإن كنتِ لا تفضلين هذا القرب دائمًا، فسأحترم مساحتكِ.
+
+لا أريد منكِ شيئًا مقابل هذه الكلمات، كل ما أريده هو أن أراكِ سعيدة، وأن تبتسمي كثيرًا، وأن تكون أيامكِ أجمل مما تتمنين.
+
+أتمنى لكِ مستقبلًا يليق بأحلامكِ يا نور. 🤍</div><p class="note" style="text-align:left;margin-top:18px">— من شخص يتمنى لكِ الخير دائمًا</p></div>
+ </section>
+ <footer>Made with care · For Noor</footer>
+</main>
+<script>
+function openRoom(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function goBack(){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById('hall').classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+</script>
+</body></html>
